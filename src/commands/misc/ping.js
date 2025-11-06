@@ -1,3 +1,5 @@
+const embedCreation = require("../../utils/embedCreation");
+
 module.exports = {
   name: "ping",
   description: "Donne le ping du bot",
@@ -13,6 +15,11 @@ module.exports = {
 
     const ping = reply.createdTimestamp - interaction.createdTimestamp;
 
-    interaction.editReply(`🏓 Le ping du bot est : ${ping}ms`);
+    const embed = embedCreation(interaction, {
+      title: "** **\n🏓 Le ping du bot est :",
+      description: `**${ping}ms**\n\n** **`,
+    });
+
+    interaction.editReply({ embeds: [embed] });
   },
 };
